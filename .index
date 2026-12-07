@@ -1,13 +1,13 @@
 README.md
 AGENTS.md
-host-doctor/README.md
-security/gpg-gopass.md
-security/registrations.md
-security/script-auth.md
-security/ssh.md
-security/sudo-pam.md
-security/web-sso.md
-security/yubikey-fundamentals.md
+
+
+
+
+
+
+
+
 
 
 host-doctor
@@ -23,3 +23,5 @@ troubleshoot
 _meta
 naming
 _templates
+_templates
+naming
