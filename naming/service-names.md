@@ -1,5 +1,11 @@
 ---
+title: Service naming prompt
+description: "Imported copy of the nomenclature prompt for naming self-hosted services"
+type: note
+tags: [naming, services, prompts]
 url: https://raw.githubusercontent.com/axjab/nomenclature/refs/heads/master/README.md
+created: 2026-11-30
+updated: 2026-12-07
 ---
 
 # Nomenclature

@@ -4,7 +4,7 @@ description: "How PAM services, modules, control flow, prompts and isolated test
 type: note
 tags: [security, linux, pam, learning]
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-07
 ---
 
 # Linux PAM: what was learned
@@ -138,4 +138,4 @@ The crucial point is the service name and conversation callback, not the languag
 - [pam_echo manual](https://man7.org/linux/man-pages/man8/pam_echo.8.html)
 - [pam_exec manual](https://man7.org/linux/man-pages/man8/pam_exec.8.html)
 - [Yubico pam_u2f manual](https://developers.yubico.com/pam-u2f/Manuals/pam_u2f.8.html)
-- [YubiKey-backed sudo status and next steps](sudo-pam.md)
+- [YubiKey-backed sudo status and next steps](../yubikey/sudo-pam.md)

@@ -4,7 +4,7 @@ description: "Generate and back up an OpenPGP identity once, provision multiple 
 type: note
 tags: [security, gpg, openpgp, yubikey, gopass, cheatsheet, debian, ubuntu]
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-07
 ---
 
 # Passphraseless GPG — YubiKey OpenPGP
@@ -158,7 +158,7 @@ For a fresh, empty vault only, initialize it with the verified public key using 
 
 - **Wrong card / No secret key:** Import the right public key, insert a card containing the **matching encryption subkey**, and refresh with `gpg --card-status`. Do not generate a new key to fix a card mismatch.
 - **PIN prompt:** The OpenPGP User PIN is distinct from the removed software-key passphrase. Do not repeatedly guess PINs; retries are limited.
-- **No touch notification:** Wait beyond the card's touch cache and check [Touch-key notifications](TOUCH-NOTIFICATIONS.md); an isolated `GNUPGHOME` can use a different agent socket than the detector.
+- **No touch notification:** Wait beyond the card's touch cache and check [Touch-key notifications](touch-notifications-setup.md); an isolated `GNUPGHOME` can use a different agent socket than the detector.
 - **Lost both cards:** Recovery requires the previously protected **secret-key backup** and independent restore verification. A public-key-only export cannot recover private decryption.
 - **No sudo service changes:** This guide does **not** enable FIDO2 sudo, SSH authentication, LUKS disk unlock, or passkeys. Those use separate applications/protocols.
 
@@ -167,4 +167,4 @@ For a fresh, empty vault only, initialize it with the verified public key using 
 - [Original Yubico OpenPGP setup guide](https://support.yubico.com/s/article/Using-Your-YubiKey-with-OpenPGP)
 - [Yubico OpenPGP applet technical manual](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-openpgp.html)
 - [GnuPG smartcard guide](https://www.gnupg.org/documentation/manuals/gnupg/gpg_002dcard.html)
-- [Chatbook GPG/gopass experiment and verified observations](security/yubikey/gpg-gopass.md)
+- [Chatbook GPG/gopass experiment and verified observations](gpg-gopass.md)

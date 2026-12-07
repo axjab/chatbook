@@ -1,3 +1,15 @@
+---
+title: Full-screen sharing on niri and Wayland
+description: "Make browsers share the whole monitor on Debian 13 by pointing niri at the WLR screen-capture portal"
+type: note
+tags: [troubleshoot, display, wayland, niri, screen-sharing, xdg-desktop-portal, pipewire, debian]
+status: resolved
+hardware: [Dell Latitude 7390]
+symptoms: [browser can share a window but not the entire screen, monitor missing from screen-share picker]
+created: 2026-11-07
+updated: 2026-12-07
+---
+
 # Debian 13 — Fix Full-Screen Sharing on niri/Wayland
 
 **Status:** Resolved  

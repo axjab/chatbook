@@ -4,7 +4,7 @@ description: "Install and run a single user service for GPG and FIDO touch reque
 type: note
 tags: [security, yubikey, notifications, systemd, gpg, fido2, cheatsheet, debian, ubuntu]
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-07
 ---
 
 # Touch-key notifications — desktop and terminal
@@ -109,7 +109,7 @@ gpgconf --list-dirs agent-socket
 journalctl --user -u yubikey-touch.service -n 30 --no-pager
 ~~~
 
-Use a pre-created disposable GPG ciphertext encrypted to the card's existing public encryption key (see [GPG cheatsheet](GPG-YUBIKEY.md)). With an enrolled card inserted and **at least 20 seconds since the last touch**, run:
+Use a pre-created disposable GPG ciphertext encrypted to the card's existing public encryption key (see [GPG cheatsheet](gpg-yubikey-setup.md)). With an enrolled card inserted and **at least 20 seconds since the last touch**, run:
 
 ~~~bash
 gpg --decrypt /tmp/yubikey-test.gpg
@@ -130,6 +130,6 @@ This immediately and persistently disables the notification unit without affecti
 ## Links
 
 - [Upstream detector README: installation, user services, event protocol, GPG proxy](https://github.com/max-baz/yubikey-touch-detector)
-- [Owner's previous touch-event investigation](security/yubikey/touch-notifications.md)
-- [Passwordless sudo cheatsheet](SUDO-FIDO.md)
-- [Passphraseless GPG/gopass cheatsheet](GPG-YUBIKEY.md)
+- [Owner's previous touch-event investigation](touch-notifications.md)
+- [Passwordless sudo cheatsheet](sudo-fido-setup.md)
+- [Passphraseless GPG/gopass cheatsheet](gpg-yubikey-setup.md)
