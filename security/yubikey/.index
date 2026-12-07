@@ -6,3 +6,11 @@ web-sso.md
 sudo-pam.todo.md
 sudo-pam.md
 ssh.md
+applications.md
+auth-cli.md
+gpg-yubikey-setup.md
+integration.todo.md
+luks-fido2.md
+sudo-fido-setup.md
+touch-notifications.md
+touch-notifications-setup.md
