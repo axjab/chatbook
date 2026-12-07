@@ -1,11 +1,11 @@
 ---
 title: DisplayLink dock on Debian 13 with niri
-description: "Install the DisplayLink driver and fix EVDI kernel-module errors for a USB-C dock"
+description: "Install the DisplayLink driver, fix EVDI kernel-module errors, and restore dock monitors after a kernel update"
 type: note
-tags: [troubleshoot, hardware, display, dock, displaylink, evdi, dkms, debian, niri]
-status: reported
+tags: [troubleshoot, hardware, display, dock, displaylink, evdi, dkms, debian, niri, kernel-update, monitor]
+status: resolved
 hardware: [Dell Latitude 7390, HP USB-C Universal Dock]
-symptoms: [dock displays need the proprietary DisplayLink driver, missing kernel headers, duplicate evdi DKMS registration]
+symptoms: [dock displays need the proprietary DisplayLink driver, missing kernel headers, duplicate evdi DKMS registration, can't connect to external monitors after an update]
 created: 2026-11-04
 updated: 2026-12-07
 ---
@@ -44,6 +44,45 @@ sudo dpkg --configure -a
 ```
 
 Only remove the DKMS registration if the duplicate-module error occurs.
+
+## External monitors gone after a kernel update
+
+**Status:** resolved — the owner confirmed on 2026-12-07 that the monitors came back.
+
+**Symptom:** after a system update, the dock's external monitors stopped working.
+
+**Cause:** the update installed a new kernel (6.12.113 → 6.12.118), but the EVDI module was built only for the old one. The headers for the new kernel were not installed, so DKMS (the system that rebuilds out-of-tree kernel modules) could not rebuild EVDI. `dkms status` listed evdi only for the old kernel, while `uname -r` showed the new one.
+
+**Fix:**
+
+```bash
+# confirm the mismatch: evdi listed only for an older kernel than uname -r
+uname -r
+dkms status
+
+# install headers for the running kernel
+sudo apt install "linux-headers-$(uname -r)"
+
+# build evdi for the running kernel; the monitors came back right after this
+sudo dkms autoinstall
+
+# finish the headers package if its install script failed (see note below)
+sudo dpkg --configure -a
+```
+
+Note: when the headers were installed, the automatic DKMS build that runs with them failed ("Build of evdi.ko failed"), leaving the headers package half-configured. Running `sudo dkms autoinstall` by hand straight afterwards succeeded. The reason for the first failure is unknown; if it happens again, read `/var/lib/dkms/evdi/1.15.1/build/make.log`.
+
+**Verify:** `dkms status` lists evdi as `installed` for the kernel that `uname -r` shows, and `niri msg outputs` lists the dock's monitors.
+
+**Prevent it (suggested, not yet confirmed):** install the headers metapackage so every future kernel update brings matching headers and DKMS rebuilds EVDI on its own.
+
+```bash
+sudo apt install linux-headers-amd64
+```
+
+**Fallback:** if EVDI will not build for a new kernel, boot the previous kernel from GRUB's "Advanced options" until a newer DisplayLink driver is released.
+
+## Verify the installation
 
 **Verify:**
 

@@ -17,7 +17,7 @@ Each record's status lives in its own frontmatter.
 
 | Record | Problem |
 |---|---|
-| [displaylink-debian13-niri.md](displaylink-debian13-niri.md) | DisplayLink USB-C dock driver and EVDI module errors |
+| [displaylink-debian13-niri.md](displaylink-debian13-niri.md) | DisplayLink USB-C dock driver, EVDI module errors, monitors lost after a kernel update |
 | [screen-sharing-niri-wayland.md](screen-sharing-niri-wayland.md) | browsers cannot share the full screen on niri/Wayland |
 
 ## Look up a fix
