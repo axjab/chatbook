@@ -74,7 +74,7 @@ Note: when the headers were installed, the automatic DKMS build that runs with t
 
 **Verify:** `dkms status` lists evdi as `installed` for the kernel that `uname -r` shows, and `niri msg outputs` lists the dock's monitors.
 
-**Prevent it (suggested, not yet confirmed):** install the headers metapackage so every future kernel update brings matching headers and DKMS rebuilds EVDI on its own.
+**Prevent it:** install the headers metapackage so every future kernel update brings matching headers and DKMS rebuilds EVDI on its own. Installed on 2026-12-07 (reported); it will be proven by the next kernel update.
 
 ```bash
 sudo apt install linux-headers-amd64

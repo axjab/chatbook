@@ -1,5 +1,5 @@
 ---
-title: README.md
+title: Chatbook
 description: "Index of the public conversational knowledge base"
 type: note
 tags: [chatbook, index]
@@ -9,50 +9,56 @@ updated: 2026-12-07
 
 # Chatbook
 
-A **public, human-friendly shared knowledge base** maintained from conversations. It preserves useful discoveries, decisions, open questions, and the next steps needed to resume work. This is a reference notebook, not a transcript archive or a source-code repository.
+What was learned, decided and done, sorted by subject. Each page says where things stand and what to do next.
 
-**AI contributors:** Start at [AGENTS.md](AGENTS.md). It routes each task to the right folder and points to the rules in [_meta/rules.md](_meta/rules.md).
+## Fix a problem
 
-## Quick setup cheatsheets
+- [DisplayLink dock on Debian 13](troubleshoot/displaylink-debian13-niri.md): install the driver, and get the monitors back after a kernel update
+- [Share the full screen on niri / Wayland](troubleshoot/screen-sharing-niri-wayland.md): make browsers share the whole monitor
 
-- [Passwordless sudo — FIDO2](security/yubikey/sudo-fido-setup.md) — register Main/Spare, install all four authentication components, add `@include fido`, verify fallback and roll back safely.
-- [Passphraseless GPG and gopass](security/yubikey/gpg-yubikey-setup.md) — generate and back up a key once, provision both YubiKeys, then decrypt on any Debian/Ubuntu host with only the public key.
-- [Touch-key notifications](security/yubikey/touch-notifications-setup.md) — deploy one systemd user service for GPG/FIDO touch prompts in desktop and terminal sessions.
+## Set something up
 
-## Troubleshooting
+- [Sudo with a YubiKey touch](security/yubikey/sudo-fido-setup.md): passwordless sudo with FIDO2
+- [GPG and gopass with a YubiKey](security/yubikey/gpg-yubikey-setup.md): decrypt without a passphrase
+- [Touch notifications](security/yubikey/touch-notifications-setup.md): a desktop alert when the key wants a touch
 
-- [DisplayLink dock on Debian 13 with niri](troubleshoot/displaylink-debian13-niri.md): driver install and EVDI kernel-module fixes for a USB-C dock.
-- [Full-screen sharing on niri and Wayland](troubleshoot/screen-sharing-niri-wayland.md): make browsers share the whole monitor through the WLR portal.
+## Security
 
-## Browse by subject
+**YubiKey basics**
+- [Fundamentals](security/yubikey/yubikey-fundamentals.md): OTP, FIDO2 and how the hardware behaves
+- [Applications](security/yubikey/applications.md): FIDO, OpenPGP, PIV, OATH and what each is for (**unreviewed**)
+- [Registrations](security/yubikey/registrations.md): where the keys are enrolled
 
-- [AI mastery and agent infrastructure](ai-mastery/overview.md) — objectives, agent fundamentals, hosting and memory considerations, and the proposed curriculum.
-- [AI mastery next steps](ai-mastery/ai-mastery.todo.md) — prioritized infrastructure decisions and experiment checklist.
-- [SFTPGo — Pocket ID and virtual folders](ai-mastery/sftpgo-pocketid-virtual-folders.md) — selected features, configuration references and handoff checkpoint.
-- [SFTPGo 2.7 Getting Started](ai-mastery/sftpgo-getting-started.md) — previously documented source guide (reference only).
-- [Designing Claude Code skills](ai-mastery/claude-code-skills.md) — lessons from building a hands-on tutor skill.
-- [OpenCode and Claude Code with three roles](ai-mastery/multiple-roles.md) — one project, three named agents and shared skills.
+**Using the YubiKey**
+- [sudo and PAM](security/yubikey/sudo-pam.md): design and safeguards · [task list](security/yubikey/sudo-pam.todo.md)
+- [PAM fundamentals](security/pam/fundamentals.md): how PAM works, with a safe lab
+- [GPG and gopass](security/yubikey/gpg-gopass.md): card-backed decryption and backup checks
+- [SSH](security/yubikey/ssh.md): hardware-backed SSH options
+- [Disk encryption](security/yubikey/luks-fido2.md): unlocking LUKS with FIDO2
+- [Web logins](security/yubikey/web-sso.md): passwordless sign-in with Pocket ID
+- [Touch notifications](security/yubikey/touch-notifications.md): research behind the setup guide
+- [Script authentication](security/yubikey/script-auth.md): an experimental idea
+- [Auth CLI prompt](security/yubikey/auth-cli.md): handoff for building a YubiKey command-line tool
+- [Integration task list](security/yubikey/integration.todo.md): login screen, disk unlock and other pending tasks
 
-- [Device naming prompt](naming/device-names.md) and [service naming prompt](naming/service-names.md) — the naming systems and registries.
+## AI and self-hosting
 
-- [Host Doctor](host-doctor/README.md) — local health checks and USB presence detection.
-- [YubiKey fundamentals](security/yubikey/yubikey-fundamentals.md) — OTP, FIDO2, credential discoverability, and hardware effects.
-- [YubiKey application capabilities — **UNREVIEWED**](security/yubikey/applications.md) — FIDO, OpenPGP, PIV, OATH, OTP, YubiHSM Auth; smartcards, certificates and practical use cases.
-- [Auth CLI engineering prompt](security/yubikey/auth-cli.md) — complete Claude handoff for watching OATH codes, safe account management, read-only FIDO/PGP views and configuration doctor.
-- [Registration inventory](security/yubikey/registrations.md) — reported enrollment, verification gaps, and recordkeeping.
-- [PAM fundamentals and experiments](security/pam/fundamentals.md) — PAM services, auth/account/password/session, module stacking, output, and an isolated lab.
-- [sudo and PAM](security/yubikey/sudo-pam.md) — touch-only sudo design, evidence, problems, and safeguards.
-- [sudo task checklist and handoff](security/yubikey/sudo-pam.todo.md) — verified/reported progress and the exact next-session actions.
-- [Hardware-backed SSH](security/yubikey/ssh.md) — design alternatives and next decisions.
-- [GPG and gopass](security/yubikey/gpg-gopass.md) — earlier card-backed decryption milestone and remaining independent backup-restoration checks.
-- [YubiKey touch notifications](security/yubikey/touch-notifications.md) — observed GPG touch events, Unix socket hooks, and initial service deployment research.
-- [Passwordless web applications](security/yubikey/web-sso.md) — Pocket ID and downstream integration.
-- [Script authentication](security/yubikey/script-auth.md) — the experimental challenge-response idea.
-- [Disk encryption and FIDO2](security/yubikey/luks-fido2.md) — LUKS2 enrollment prerequisites and recovery.
-- [Authentication/host identity checkpoint](security/yubikey/integration.todo.md) — pending greeter, disk unlock and integration tasks.
+- [Overview](ai-mastery/overview.md): goals, agent basics and the learning plan · [next steps](ai-mastery/ai-mastery.todo.md)
+- [Designing Claude Code skills](ai-mastery/claude-code-skills.md): lessons from building a tutor skill
+- [One project, three agent roles](ai-mastery/multiple-roles.md): OpenCode and Claude Code side by side
+- [SFTPGo with Pocket ID](ai-mastery/sftpgo-pocketid-virtual-folders.md): sign-in and virtual folders
+- [SFTPGo getting started](ai-mastery/sftpgo-getting-started.md): reference copy of the official guide
 
-## How to use these notes
+## Other projects
 
-Read the relevant topic page and its task list (if present). Entries distinguish **Verified, Reported, Decided, Proposed, Pending,** and **Unknown**. Dates are snapshots, not live system monitoring. Material marked **UNREVIEWED** has not yet been approved by the owner.
+- [Host Doctor](host-doctor/README.md): local health checks and USB presence detection
+- Naming: [devices](naming/device-names.md) and [services](naming/service-names.md)
 
-**Privacy:** This is public. It intentionally excludes secrets, sensitive host configurations, private-network addressing, and exact private hardware identifiers. The complete operational inventory stays outside Chatbook.
+## Reading these notes
+
+- Statuses tell you how sure a note is: **Verified** (seen working), **Reported** (said to work), **Decided**, **Proposed**, **Pending** or **Unknown**.
+- Dates are snapshots, not live status.
+- **Unreviewed** pages haven't been checked by the owner yet.
+- This repository is public: no secrets, private addresses or device serials.
+
+AI assistants: start at [AGENTS.md](AGENTS.md).
