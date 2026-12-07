@@ -1,3 +1,15 @@
+---
+title: DisplayLink dock on Debian 13 with niri
+description: "Install the DisplayLink driver and fix EVDI kernel-module errors for a USB-C dock"
+type: note
+tags: [troubleshoot, hardware, display, dock, displaylink, evdi, dkms, debian, niri]
+status: reported
+hardware: [Dell Latitude 7390, HP USB-C Universal Dock]
+symptoms: [dock displays need the proprietary DisplayLink driver, missing kernel headers, duplicate evdi DKMS registration]
+created: 2026-11-04
+updated: 2026-12-07
+---
+
 # DisplayLink — Debian 13 / Niri
 
 **Hardware:** Dell Latitude 7390, HP USB-C Universal Dock.

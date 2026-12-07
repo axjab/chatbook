@@ -4,7 +4,7 @@ description: "Touch-only sudo architecture, observed progress, pitfalls and reco
 type: note
 tags: [security, linux, pam, sudo]
 created: 2026-11-22
-updated: 2026-11-23
+updated: 2026-12-07
 ---
 
 # Passwordless sudo with YubiKey and PAM
@@ -66,7 +66,7 @@ auth sufficient pam_u2f.so authfile=/path/to/root-controlled-mapping cue debug
 
 Unlike interactive, which prompts **before** testing for the key, normal detection first checks whether an authorized authenticator is inserted. cue typically does not display when no matching key is detected. nodetect disables this precheck and is not the desired solution to conditional insertion prompts.
 
-Changing a PAM file does not require restarting a daemon; it affects new PAM operations. A caller such as sudo controls which messages it displays and may request PAM_SILENT. A failed pam_echo greeting was an observed example, even while the pam_u2f touch cue appeared. See [PAM fundamentals](pam-fundamentals.md).
+Changing a PAM file does not require restarting a daemon; it affects new PAM operations. A caller such as sudo controls which messages it displays and may request PAM_SILENT. A failed pam_echo greeting was an observed example, even while the pam_u2f touch cue appeared. See [PAM fundamentals](../pam/fundamentals.md).
 
 ## Testing and known limits
 
@@ -141,5 +141,5 @@ Maintain a known-good administrative login while changing PAM. Rollback should r
 
 - [Yubico pam_u2f manual](https://developers.yubico.com/pam-u2f/Manuals/pam_u2f.8.html)
 - [Yubico pamu2fcfg manual](https://developers.yubico.com/pam-u2f/Manuals/pamu2fcfg.1.html)
-- [PAM fundamentals and experiments](pam-fundamentals.md)
+- [PAM fundamentals and experiments](../pam/fundamentals.md)
 - [Current checklist and resume point](sudo-pam.todo.md)

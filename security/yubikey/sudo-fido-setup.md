@@ -4,7 +4,7 @@ description: "End-to-end FIDO2 sudo setup using the maintained security componen
 type: note
 tags: [security, sudo, pam, fido2, cheatsheet, debian, ubuntu]
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-07
 ---
 
 # Passwordless sudo — YubiKey FIDO2
@@ -123,7 +123,7 @@ This restores the original sudo policy **if the backup was taken immediately bef
 
 - [Yubico pamu2fcfg manual](https://developers.yubico.com/pam-u2f/Manuals/pamu2fcfg.1.html)
 - [Yubico pam_u2f manual](https://developers.yubico.com/pam-u2f/Manuals/pam_u2f.8.html)
-- [Chatbook sudo/PAM findings](security/yubikey/sudo-pam.md)
-- [Touch-key notifications cheatsheet](TOUCH-NOTIFICATIONS.md)
+- [Chatbook sudo/PAM findings](sudo-pam.md)
+- [Touch-key notifications cheatsheet](touch-notifications-setup.md)
 
 **Status:** The owner reported working FIDO sudo on a Debian host; the complete cross-distro and negative-case matrix is a **procedure to verify**, not a claim of validation on every Debian/Ubuntu release.

@@ -1,0 +1,27 @@
+---
+title: AI mastery notes
+description: "Where to start for AI agents, Claude Code skills and self-hosted infrastructure work"
+type: note
+tags: [ai, index]
+created: 2026-12-07
+updated: 2026-12-07
+---
+
+# ai-mastery — AI agents and the infrastructure behind them
+
+One job: hold the AI mastery project's goals, lessons and infrastructure milestones.
+
+## Start here, by question
+
+| Question | Read first |
+|---|---|
+| What is this project and why? | [overview.md](overview.md) |
+| What is current and next? | [ai-mastery.todo.md](ai-mastery.todo.md) |
+| SFTPGo with Pocket ID login and virtual folders | [sftpgo-pocketid-virtual-folders.md](sftpgo-pocketid-virtual-folders.md) |
+| SFTPGo feature reference (background only) | [sftpgo-getting-started.md](sftpgo-getting-started.md) |
+| Writing or improving Claude Code skills | [claude-code-skills.md](claude-code-skills.md) |
+| Setting up role agents in OpenCode and Claude Code | [multiple-roles.md](multiple-roles.md) |
+
+Pocket ID itself (passkeys, OIDC) is documented in [security/yubikey/web-sso.md](../security/yubikey/web-sso.md).
+
+New pages start from [_templates/](../_templates/).

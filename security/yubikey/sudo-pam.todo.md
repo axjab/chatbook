@@ -4,7 +4,7 @@ description: "Verified versus reported progress, outstanding tests, and next-ses
 type: todo
 tags: [security, sudo, pam, tasks]
 created: 2026-11-22
-updated: 2026-11-23
+updated: 2026-12-07
 ---
 
 # YubiKey-backed sudo — task checklist and handoff
@@ -22,7 +22,7 @@ updated: 2026-11-23
 - [x] Original sudo and sudo-i PAM stacks inspected; both included common-auth.
 - [x] User tested a sudo-specific pam_u2f rule and reported touch authentication working.
 - [x] A no-key test was performed (exact result not recorded).
-- [x] PAM educational lessons captured in [PAM fundamentals](pam-fundamentals.md).
+- [x] PAM educational lessons captured in [PAM fundamentals](../pam/fundamentals.md).
 - [x] Cancellation issue reproduced: Ctrl+C during touch wait did not promptly stop sudo.
 
 ## 2026-11-23 PAM lockout and recovery — verified report
@@ -91,6 +91,6 @@ updated: 2026-11-23
 
 ## Next-session instructions
 
-Read [AGENTS.md](../AGENTS.md), [sudo overview](sudo-pam.md), this checklist, [PAM fundamentals](pam-fundamentals.md), [YubiKey fundamentals](yubikey-fundamentals.md), and [registrations](registrations.md). Check each against observed host state before changing files. Explain every operation's hardware, filesystem, PAM and recovery effects. Use Inspect -> Explain -> Implement -> Test -> Verify -> Record; make one consequential change at a time.
+Read [the rules](../../_meta/rules.md), [sudo overview](sudo-pam.md), this checklist, [PAM fundamentals](../pam/fundamentals.md), [YubiKey fundamentals](yubikey-fundamentals.md), and [registrations](registrations.md). Check each against observed host state before changing files. Explain every operation's hardware, filesystem, PAM and recovery effects. Use Inspect -> Explain -> Implement -> Test -> Verify -> Record; make one consequential change at a time.
 
 **Do not restart** at pamu2fcfg -r -v on Main, suggest shared RP IDs, or register Spare before confirming the outstanding baseline tests. No further changes to authentication configuration were made by this handoff update.

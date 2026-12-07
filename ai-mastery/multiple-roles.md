@@ -1,3 +1,12 @@
+---
+title: Minimal OpenCode and Claude Code setup with three roles
+description: "One project with three named agents, shared skills and configuration for both tools"
+type: note
+tags: [ai, agents, claude-code, opencode, skills]
+created: 2026-12-04
+updated: 2026-12-07
+---
+
 # Minimal OpenCode + Claude Code setup
 
 The goal is to maintain one project, three named agents, shared skills, and two framework-specific configurations.
