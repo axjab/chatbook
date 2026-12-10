@@ -215,6 +215,20 @@ Never mount `$HOME`, `~/.ssh` or `/var/run/docker.sock`. The Docker socket would
 - **File watchers:** they don't fire inside the VM when you edit shared files on the host (virtio-fs). This matters for hot-reload dev servers, not for the agent.
 - **Each container is a separate VM:** startup takes a few seconds longer than `runc`.
 
+## If you migrate to Podman
+
+Kata doesn't support Podman ([Limitations](https://github.com/kata-containers/kata-containers/blob/main/docs/Limitations.md), [issue #722](https://github.com/kata-containers/kata-containers/issues/722)). The options, in order of preference:
+
+| Option | Isolation | Notes |
+|---|---|---|
+| **libkrun** (`crun` with krun support, runtime name `krun`) | microVM with its own kernel, the same level as Kata | Needs KVM. Best supported on Fedora (`crun-krun`); check Debian packaging first with `apt-cache policy libkrun crun`. |
+| **gVisor** (`runsc`) | a kernel in user space, a step below a VM | Well supported with Podman and doesn't need KVM. Some programs run slower or don't work. |
+| **nerdctl + Kata** | unchanged | Not Podman: Docker-style commands on containerd, which Kata recommends. It keeps this whole setup. |
+
+To migrate to libkrun, select it with `podman run --runtime krun ...`. Then rerun the side-by-side tests in section 7 under Podman. A different kernel and an uptime of seconds mean it works.
+
+**Status:** **Proposed**, not tested.
+
 ## What was verified (2026-12-10)
 
 From the owner's command output on a Debian 13 host:
