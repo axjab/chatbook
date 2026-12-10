@@ -4,7 +4,7 @@ description: "Selected SFTPGo features, verified documentation, decisions and th
 type: note
 tags: [ai, sftpgo, pocket-id, oidc, virtual-folders]
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 ---
 
 # SFTPGo — Pocket ID and virtual folders
@@ -13,22 +13,21 @@ updated: 2026-11-26
 
 ## Context and status
 
-- SFTPGo 2.7 is the selected file service for the AI mastery project; **FTX — File Transfer Exchange** and `ftx.alj.cx` are provisional names.
-- Deployment uses Docker Compose on Majula and a Caddy reverse proxy; WebAdmin/WebClient/API share container HTTP port `8080`. SFTP uses SSH on container port `2022`, restricted at the host network boundary. Exact private network details are intentionally omitted from this public notebook.
-- The latest owner-supplied Compose had no active OIDC configuration. Do **not** assume Pocket ID is already deployed, integrated, or reachable from the SFTPGo container.
-- **Current milestone: integrate Pocket ID with SFTPGo WebClient using passkey login.** Virtual folders follow after the authentication experiment.
+- The OIDC steps below target SFTPGo 2.8 Community with Docker Compose.
+- **Reported (2026-12-10):** The WebClient reached Pocket ID, which denied access because the user's group had not been granted access to the OIDC client.
+- **Pending:** Verify that an allowed user can finish signing in and see the expected files. Virtual-folder testing follows.
 
 ## 1. Pocket ID passkey authentication via OpenID Connect
 
 ### How it works
 
-Pocket ID is a self-hosted OpenID Connect (OIDC) provider that supports **WebAuthn/passkey login**. SFTPGo 2.7 can act as an OIDC client for its **WebClient and WebAdmin**. On browser login, SFTPGo redirects the user to Pocket ID; Pocket ID authenticates the user (for example with a YubiKey passkey), then sends an OIDC response back to SFTPGo.
+Pocket ID is a self-hosted OpenID Connect (OIDC) provider that supports **WebAuthn/passkey login**. SFTPGo 2.8 Community can act as an OIDC client for its **WebClient and WebAdmin**. On browser login, SFTPGo redirects the user to Pocket ID; Pocket ID authenticates the user (for example with a YubiKey passkey), then sends an OIDC response back to SFTPGo.
 
 **Important boundary:** This enables passkey-based **browser** login. It does not turn the SFTP/SSH protocol or WebDAV into native passkey authentication.
 
 SFTPGo's built-in web second factor is TOTP, not native passkey enrollment; the passkey is handled by Pocket ID.
 
-### Exact relevant SFTPGo 2.7 settings
+### SFTPGo 2.8 Community settings
 
 OIDC is configured per `httpd.bindings` entry, including when using Docker environment variables:
 
@@ -50,26 +49,28 @@ SFTPGO_HTTPD__BINDINGS__0__OIDC__USERNAME_FIELD=preferred_username
 - `role_field` allows administrator-role determination from a trusted ID-token claim; `implicit_roles=true` derives admin/user context from the selected login endpoint and matching SFTPGo account. Both require care to prevent unintended privilege.
 - **Do not** enable `insecure_skip_signature_check` or debug token logging as shortcuts.
 
-### Planned first experiment
+### Setup checklist
 
 1. **Read-only inspection:** Verify live SFTPGo version and Compose, working WebAdmin recovery login, Pocket ID existence/version/URL, and provider reachability from the container.
 2. If Pocket ID is absent, deploy it separately with trusted HTTPS and register at least one passkey; preserve its administrator recovery process.
-3. Register an OIDC **confidential** client in Pocket ID, using the exact SFTPGo callback `https://files.example.com/web/oidc/redirect` (adapt to actual domain). Restrict which identities may use the client.
-4. Inspect the provider's real ID-token claims and choose a safe claim-to-account mapping. Create or confirm a **test SFTPGo WebClient user** with the exact mapped name.
-5. Add only the necessary SFTPGo OIDC settings and secret mount. Back up the original Compose/configuration before changing them; preserve existing local WebAdmin access.
-6. Recreate/restart SFTPGo deliberately, inspect startup logs, and test passkey login and logout in a separate browser session. Verify the login maps to the expected **ordinary user** and cannot access administrator functions.
-7. Test fallback/recovery, failed login with an unauthorized identity, and the ability to revert the added environment variables and secret mount.
+3. Register a **confidential** OIDC client in Pocket ID with the exact callback, such as `https://files.example.com/web/oidc/redirect`. Enable PKCE. SFTPGo 2.8 Community sends an S256 challenge.
+4. **Grant the group access in Pocket ID before the first login.** Under **Administration → User Groups**, confirm the test account is a member. Under **Administration → OIDC Clients → your client → Access → Allowed User Groups**, select the group and save. A newly created client has no selected groups, so nobody can sign in until access is granted.
+5. Inspect the provider's real ID-token claims and choose a safe claim-to-account mapping. Create or confirm a **test SFTPGo WebClient user** with the exact mapped name.
+6. Add only the necessary SFTPGo OIDC settings and secret mount. Back up the original Compose/configuration before changing them; preserve existing local WebAdmin access.
+7. Recreate/restart SFTPGo deliberately, inspect startup logs, and test passkey login and logout in a separate browser session. Verify the login maps to the expected **ordinary user** and cannot access administrator functions.
+8. Test fallback/recovery, failed login with an unauthorized identity, and the ability to revert the added environment variables and secret mount.
 
 **Change disclosure:** Pocket ID enrollment writes passkey credentials to the authenticator/provider; creating an OIDC client persists identity-provider configuration and a secret; SFTPGo env/volume edits persist on the host and container restart changes service state. All must be discussed explicitly before execution.
 
-### Open questions before writing live configuration
+### Diagnose by where login fails
 
-- Is Pocket ID deployed and reachable, and does it already contain the desired passkey identity?
-- Which exact identity claim is uniquely and immutably assigned by the running Pocket ID version?
-- Does the SFTPGo version and current Compose match the documented 2.7 configuration?
-- What path will hold the client secret outside source control and public documentation?
+| Symptom | First check |
+|---|---|
+| Pocket ID shows “You are not allowed to access this service” | Verify the selected group, the signing-in account's membership, and the client ID. Start a fresh login from the WebClient after saving. SFTPGo can stay running. |
+| SFTPGo fails to start after adding OIDC | Check the logs for discovery or secret-file errors. A file-backed Compose secret must be readable by the container's runtime user. Test readability inside the container without printing the secret. |
+| SFTPGo returns an error after Pocket ID authorizes the login | Check the SFTPGo logs to distinguish a token exchange failure from a user-mapping failure. For user mapping, check that the configured claim matches an enabled SFTPGo file account. |
 
-**Official references:** [SFTPGo OIDC](https://docs.sftpgo.com/2.7/oidc/), [SFTPGo config — oidc](https://docs.sftpgo.com/2.7/config-file/#oidc), [Pocket ID — connect an app](https://pocket-id.org/docs/setup/connect-an-app), [Pocket ID introduction](https://pocket-id.org/docs/introduction).
+[SFTPGo 2.8 OIDC](https://docs.sftpgo.com/2.8/oidc/) · [SFTPGo 2.8 configuration](https://docs.sftpgo.com/2.8/config-file/#oidc) · [SFTPGo 2.8.0 OIDC implementation](https://github.com/drakkan/sftpgo/blob/v2.8.0/internal/httpd/oidc.go) · [Pocket ID client setup](https://pocket-id.org/docs/setup/connect-an-app) · [Pocket ID group access](https://pocket-id.org/docs/configuration/allowed-groups) · [Docker Compose secrets](https://docs.docker.com/compose/how-tos/use-secrets/)
 
 ## 2. Virtual folders
 
@@ -105,4 +106,4 @@ Create a separate, dedicated shared folder inside the SFTPGo storage mount; map 
 
 ## Resumption point
 
-**Next session:** Begin with **Pocket ID → SFTPGo OIDC** integration, starting from safe inspection of actual deployed components, then proceeding one validated change at a time. Do not start the virtual-folders experiment before finishing or explicitly postponing Pocket ID authentication. Do not broaden the scope to SSH hardware-key login, Event Manager, other file-transfer features or general service hardening unless necessary for this integration.
+**Next session:** Start a fresh WebClient login after saving the Pocket ID group grant. Verify that the allowed user sees the expected files and an unauthorized identity is denied. Then resume the virtual-folder experiment.
