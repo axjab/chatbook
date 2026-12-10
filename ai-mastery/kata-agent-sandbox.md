@@ -9,7 +9,7 @@ updated: 2026-12-10
 
 # Running an agent in a Kata Containers microVM
 
-**Status (2026-12-10):** Kata 4.4.0 is installed and registered with Docker. A Kata container boots its own VM and reaches the network and a shared folder (**Verified** from the owner's command output). The side-by-side isolation tests, the agent image and an agent run are **Pending**.
+**Status (2026-12-10):** Kata 4.4.0 is installed and registered with Docker. A Kata container boots its own VM, reaches the network and a shared folder, and passes both side-by-side isolation tests (**Verified** from the owner's command output). The agent image and an agent run are **Pending**.
 
 ## Why Kata
 
@@ -144,7 +144,7 @@ echo "== kata";  docker run --rm --runtime kata ubuntu:24.04 sh -c "$probe"
 | kernel | host kernel | same as host | its own kernel |
 | uptime | since host boot | same as host | a few seconds |
 | cpus / memory | all of the host's | same as host | 1 CPU, about 2 GiB |
-| hw vendor / model | real hardware | same as host | QEMU, "Standard PC (Q35…)" |
+| hw vendor / model | real hardware | same as host | missing: the Kata guest exposes no DMI hardware information |
 
 **Test B: what the host can see.**
 
@@ -157,9 +157,9 @@ echo "== VMs running on the host:";                  pgrep -af qemu-system | cut
 docker rm -f t-runc t-kata
 ```
 
-`sleep 4242` (runc) appears as an ordinary host process. `sleep 4343` (kata) does not appear, because it runs inside the guest kernel; the host sees only a `qemu-system-x86_64` process.
+`sleep 4242` (runc) appears as an ordinary host process. `sleep 4343` (kata) does not appear, because it runs inside the guest kernel. The host sees only a `qemu-system-x86_64` process named `sandbox-<container id>`, which ties the VM to the Kata container.
 
-**How to judge:** the uptime row and the missing `sleep 4343` are the decisive signs, because a normal container can't fake either. If the host is itself a QEMU/KVM VM, the host and runc rows will also say QEMU, so rely on those two signs.
+**How to judge:** the uptime row and the missing `sleep 4343` are the decisive signs, because a normal container can't fake either.
 
 ## 8. Build the agent image
 
@@ -227,9 +227,14 @@ From the owner's command output on a Debian 13 host:
 - Inside a Kata container:
   - **Name resolution works.**
   - **Shared folders work:** a file written to a bind-mounted folder appears on the host owned by the user (uid 1000).
+- Test A, on a bare-metal laptop with 8 CPUs and 16 GiB:
+  - **host and runc:** identical results. They report the same Debian 6.12 kernel and the same uptime of about 3.4 days, and see all 8 CPUs, all 16 GiB and the real laptop hardware.
+  - **kata:** kernel 6.18.62, uptime 2.7 seconds, 1 CPU, about 2 GiB, and no hardware information.
+- Test B:
+  - **runc:** the host lists `sleep 4242` as its own process.
+  - **kata:** the host doesn't list `sleep 4343`. It lists one QEMU process whose name, `sandbox-<id>`, matches the Kata container's ID.
 
 ## Where to resume
 
-1. Run the side-by-side tests in section 7 and record the result here.
-2. Build the image (section 8) and run the agent (section 9). The first network connection is the Claude Code login. If it hangs, check IPv6 routing inside the VM first, because name lookup returned an IPv6 address.
-3. If the agent run works, mark "select an isolated agent runtime" done in [ai-mastery.todo.md](ai-mastery.todo.md), and decide whether to restrict outbound network access.
+1. Build the image (section 8) and run the agent (section 9). The first network connection is the Claude Code login. If it hangs, check IPv6 routing inside the VM first, because name lookup returned an IPv6 address.
+2. If the agent run works, mark "select an isolated agent runtime" done in [ai-mastery.todo.md](ai-mastery.todo.md), and decide whether to restrict outbound network access.
