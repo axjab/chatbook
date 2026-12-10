@@ -4,7 +4,7 @@ description: "Index of the public conversational knowledge base"
 type: note
 tags: [chatbook, index]
 created: 2026-11-22
-updated: 2026-12-07
+updated: 2026-12-10
 ---
 
 # Chatbook
@@ -46,6 +46,8 @@ What was learned, decided and done, sorted by subject. Each page says where thin
 - [Overview](ai-mastery/overview.md): goals, agent basics and the learning plan · [next steps](ai-mastery/ai-mastery.todo.md)
 - [Designing Claude Code skills](ai-mastery/claude-code-skills.md): lessons from building a tutor skill
 - [One project, three agent roles](ai-mastery/multiple-roles.md): OpenCode and Claude Code side by side
+- [Agent interfaces ranked](ai-mastery/agent-interfaces.md): TUI, web, Android and Windows options for Claude Code agents
+- [Agent in a Kata microVM](ai-mastery/kata-agent-sandbox.md): install Kata for Docker, prove VM isolation, run Claude Code inside
 - [SFTPGo with Pocket ID](ai-mastery/sftpgo-pocketid-virtual-folders.md): sign-in and virtual folders
 - [SFTPGo getting started](ai-mastery/sftpgo-getting-started.md): reference copy of the official guide
 

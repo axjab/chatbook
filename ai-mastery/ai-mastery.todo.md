@@ -4,7 +4,7 @@ description: "Current and upcoming project milestones"
 type: todo
 tags: [ai, infrastructure, tasks]
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 ---
 
 # AI mastery tasks
@@ -17,7 +17,7 @@ updated: 2026-11-26
 
 - [ ] **Configure SFTPGo virtual folders** for independent private user storage and explicitly shared folders with tested permissions.
 - [ ] Enable agent access to self-hosted infrastructure (Forgejo and SFTPGo) through supported integrations and restricted credentials.
-- [ ] Select an isolated agent runtime and execution host.
+- [ ] Select an isolated agent runtime and execution host. Candidate: Kata Containers microVMs with Docker, installed and booting; agent run pending. See [kata-agent-sandbox.md](kata-agent-sandbox.md).
 - [ ] Run a supervised agent workflow against a test repository.
 - [ ] Begin structured AI/LLM/agent lessons and experiments.
 
