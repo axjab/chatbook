@@ -4,7 +4,7 @@ description: "Index of the public conversational knowledge base"
 type: note
 tags: [chatbook, index]
 created: 2026-11-22
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Chatbook
@@ -13,6 +13,7 @@ What was learned, decided and done, sorted by subject. Each page says where thin
 
 ## Fix a problem
 
+- [Kata VM stalls on Debian](troubleshoot/kata-shared-memory-debian.md) — check shared memory and SSH addresses
 - [DisplayLink dock on Debian 13](troubleshoot/displaylink-debian13-niri.md): install the driver, and get the monitors back after a kernel update
 - [Share the full screen on niri / Wayland](troubleshoot/screen-sharing-niri-wayland.md): make browsers share the whole monitor
 
