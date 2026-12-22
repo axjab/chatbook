@@ -4,7 +4,7 @@ description: "Where to start for AI agents, Claude Code skills and self-hosted i
 type: note
 tags: [ai, index]
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-22
 ---
 
 # ai-mastery — AI agents and the infrastructure behind them
@@ -21,6 +21,7 @@ One job: hold the AI mastery project's goals, lessons and infrastructure milesto
 | SFTPGo feature reference (background only) | [sftpgo-getting-started.md](sftpgo-getting-started.md) |
 | Writing or improving Claude Code skills | [claude-code-skills.md](claude-code-skills.md) |
 | Setting up role agents in OpenCode and Claude Code | [multiple-roles.md](multiple-roles.md) |
+| Designing CLI or TUI interfaces | [cli-tui-design.bookmark.md](cli-tui-design.bookmark.md) |
 
 Pocket ID itself (passkeys, OIDC) is documented in [security/yubikey/web-sso.md](../security/yubikey/web-sso.md).
 
