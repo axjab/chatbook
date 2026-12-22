@@ -51,6 +51,7 @@ What was learned, decided and done, sorted by subject. Each page says where thin
 - [Agent in a Kata microVM](ai-mastery/kata-agent-sandbox.md): install Kata for Docker, prove VM isolation, run Claude Code inside
 - [SFTPGo with Pocket ID](ai-mastery/sftpgo-pocketid-virtual-folders.md): sign-in and virtual folders
 - [SFTPGo getting started](ai-mastery/sftpgo-getting-started.md): reference copy of the official guide
+- [Interactive terminal forms with the ask tool](ai-mastery/ask-tool-forms.md): HTML forms and booldeck in chat, answers as JSON
 
 ## Other projects
 

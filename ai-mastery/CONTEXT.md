@@ -24,6 +24,7 @@ One job: hold the AI mastery project's goals, lessons and infrastructure milesto
 | Which TUI, web, Android or Windows interface to use for agents | [agent-interfaces.md](agent-interfaces.md) |
 | Running an agent isolated in a Kata Containers microVM | [kata-agent-sandbox.md](kata-agent-sandbox.md) |
 | Chosen model, provider and harness lineup | [model-lineup.md](model-lineup.md) |
+| Interactive terminal forms from the agent (ask tool, booldeck, JSON answers) | [ask-tool-forms.md](ask-tool-forms.md) |
 
 Pocket ID itself (passkeys, OIDC) is documented in [security/yubikey/web-sso.md](../security/yubikey/web-sso.md).
 
