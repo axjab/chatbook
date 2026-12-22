@@ -47,6 +47,7 @@ What was learned, decided and done, sorted by subject. Each page says where thin
 - [Overview](ai-mastery/overview.md): goals, agent basics and the learning plan · [next steps](ai-mastery/ai-mastery.todo.md)
 - [Designing Claude Code skills](ai-mastery/claude-code-skills.md): lessons from building a tutor skill
 - [One project, three agent roles](ai-mastery/multiple-roles.md): OpenCode and Claude Code side by side
+- [Daily AI model and harness lineup](ai-mastery/model-lineup.md): chosen Claude, OpenCode Go, Vaaya, OpenRouter, Z.ai and local-model roles, costs and privacy limits
 - [CLI and TUI design skill](ai-mastery/cli-tui-design.bookmark.md): Bubble Tea designer skill, install command and local status
 - [SFTPGo with Pocket ID](ai-mastery/sftpgo-pocketid-virtual-folders.md): sign-in and virtual folders
 - [SFTPGo getting started](ai-mastery/sftpgo-getting-started.md): reference copy of the official guide

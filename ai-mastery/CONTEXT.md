@@ -22,6 +22,7 @@ One job: hold the AI mastery project's goals, lessons and infrastructure milesto
 | Writing or improving Claude Code skills | [claude-code-skills.md](claude-code-skills.md) |
 | Setting up role agents in OpenCode and Claude Code | [multiple-roles.md](multiple-roles.md) |
 | Designing CLI or TUI interfaces | [cli-tui-design.bookmark.md](cli-tui-design.bookmark.md) |
+| Chosen model, provider and harness lineup | [model-lineup.md](model-lineup.md) |
 
 Pocket ID itself (passkeys, OIDC) is documented in [security/yubikey/web-sso.md](../security/yubikey/web-sso.md).
 
