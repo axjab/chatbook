@@ -4,7 +4,7 @@ description: "Where to start for AI agents, Claude Code skills and self-hosted i
 type: note
 tags: [ai, index]
 created: 2026-12-07
-updated: 2026-12-10
+updated: 2026-12-22
 ---
 
 # ai-mastery — AI agents and the infrastructure behind them
@@ -23,6 +23,7 @@ One job: hold the AI mastery project's goals, lessons and infrastructure milesto
 | Setting up role agents in OpenCode and Claude Code | [multiple-roles.md](multiple-roles.md) |
 | Which TUI, web, Android or Windows interface to use for agents | [agent-interfaces.md](agent-interfaces.md) |
 | Running an agent isolated in a Kata Containers microVM | [kata-agent-sandbox.md](kata-agent-sandbox.md) |
+| Chosen model, provider and harness lineup | [model-lineup.md](model-lineup.md) |
 
 Pocket ID itself (passkeys, OIDC) is documented in [security/yubikey/web-sso.md](../security/yubikey/web-sso.md).
 
