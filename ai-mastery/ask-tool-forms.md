@@ -139,6 +139,29 @@ Of the shape of the demonstrated deck:
 - Open interface discussion: <https://github.com/can1357/oh-my-pi/issues/23511> (asked for a
   plain-form option to disable the swipe deck for batch yes/no decisions)
 
+## Portability, scripts and hooks (added 2026-12-22)
+
+- Three demo forms are saved in the config repository at `tools/forms/`
+  (`new-component.html`, `all-features.html`, `deck-demo.html`, with a README); each is a
+  complete HTML document wrapping one `<form>`, injectable by asking the assistant to render
+  the file. Use `data:` URIs or URLs for pictures so a form stays portable; a cwd-relative path
+  breaks in another workspace.
+- No shell command opens a form directly; headless `omp -p` refuses. RPC hosts receive a
+  `form` request carrying the HTML (Python `omp-rpc` SDK README), ACP turns the form into an
+  elicitation, and extension UIs without form support walk the fields one by one via
+  `select`/`input`/`editor`.
+- Hooks can consume answers in `tool_result` (`event.details.answers/notes`) and inspect,
+  rewrite (`input.html`) or block the call in `tool_call`; their UI context has
+  `select`/`confirm`/`input`/`editor`/`custom` but not the HTML form dialog. Triggering an HTML
+  ask from a hook is indirect (injected message or a slash command asking the model to call
+  `ask`).
+- Other harnesses checked on 2026-12-22 use structured question tools instead of arbitrary
+  HTML: Claude Code `AskUserQuestion` (`questions[]`, `options`, `multiSelect`, option previews
+  with `previewFormat: 'html'|'markdown'`), OpenCode `question`, Gemini CLI `ask_user`, Codex
+  `request_user_input`; MCP elicitation is JSON-schema based. The sibling `z80dev/lemon` has
+  the same `ask`-with-`html` design. Chrome WebMCP exposes standard HTML forms to agents as
+  tools — the opposite direction. Full context: [oh-my-pi notes](oh-my-pi.md).
+
 ## Where to resume
 
 - Whether the feature is widely known: it ships in the public oh-my-pi repository and has open

@@ -52,6 +52,8 @@ What was learned, decided and done, sorted by subject. Each page says where thin
 - [SFTPGo with Pocket ID](ai-mastery/sftpgo-pocketid-virtual-folders.md): sign-in and virtual folders
 - [SFTPGo getting started](ai-mastery/sftpgo-getting-started.md): reference copy of the official guide
 - [Interactive terminal forms with the ask tool](ai-mastery/ask-tool-forms.md): HTML forms and booldeck in chat, answers as JSON
+- [oh-my-pi (omp) harness notes](ai-mastery/oh-my-pi.md): forms, todos, prewalk, collab, sessions, hooks and other gems
+- [General agent concepts](ai-mastery/agent-concepts.md): models, harnesses, tools, context, memory, permissions and verification
 
 ## Other projects
 
