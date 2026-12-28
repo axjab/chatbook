@@ -4,7 +4,7 @@ description: "Index of the public conversational knowledge base"
 type: note
 tags: [chatbook, index]
 created: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
 # Chatbook
@@ -51,6 +51,10 @@ What was learned, decided and done, sorted by subject. Each page says where thin
 - [CLI and TUI design skill](ai-mastery/cli-tui-design.bookmark.md): Bubble Tea designer skill, install command and local status
 - [SFTPGo with Pocket ID](ai-mastery/sftpgo-pocketid-virtual-folders.md): sign-in and virtual folders
 - [SFTPGo getting started](ai-mastery/sftpgo-getting-started.md): reference copy of the official guide
+
+## Entertainment
+
+- [Movie history and preferences](entertainment/movie-history.md): film tastes, confirmed viewing reactions, saved watchlist and previous recommendations
 
 ## Other projects
 
