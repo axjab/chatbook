@@ -72,7 +72,7 @@ These were recommended in the 2026-12-19 discussion. **No confirmation that any 
 |---|---:|---|---|
 | Gladiator | 2000 | Historical epic, character development and dramatic payoff | Watch status unknown |
 | The Count of Monte Cristo | 2002 | Revenge, betrayal, plotting and character arcs | Watch status unknown |
-| Brotherhood of the Wolf | 2001 | Historical mystery, gothic horror and action | Watch status unknown |
+| Brotherhood of the Wolf | 2001 | Historical mystery, gothic horror and action | Watch status unknown; resurfaced as the strongest direct Bloodborne match on 2026-12-27 |
 | The Prestige | 2006 | Intricate storytelling, mystery and narrative construction | Watched; very good, enjoyed ending |
 | The Last Duel | 2021 | Medieval setting, conflicting perspectives and serious storytelling | Watch status unknown |
 | The Northman | 2022 | Brutal historical mythology, revenge and bleak atmosphere | Watch status unknown |
@@ -96,7 +96,7 @@ These were explicitly removed or deprioritized in the 2026-12-19 discussion. The
 - **2026-12-19:** Owner described the desired combination of exceptional story and strong atmosphere, named Django Unchained as the benchmark, cited Dark Souls, Bloodborne and Berserk as relevant tastes, and reported reactions to The Witch, Nosferatu and The Lighthouse. Assistant proposed ten recommendations and deprioritized five others.
 - **2026-12-23:** Owner asked to retrieve movies-to-watch stored in the notebook. The saved list contained eight entries, reproduced above. The owner then asked about public reception and an in-place ranking; the full ranking is not available in the recovered record.
 - **2026-12-27:** Film preferences and viewing history were reconstructed from available conversation context and the notebook watchlist.
-- **2026-12-27 (update):** Owner confirmed watching The Prestige (very good; enjoyed the ending) and The Pale Blue Eye (excellent). Owner also reported returning to Bloodborne and requested an excellent film reminiscent of it.
+- **2026-12-27 (update):** Owner confirmed watching The Prestige (very good; enjoyed the ending) and The Pale Blue Eye (excellent). Owner also reported returning to Bloodborne and requested an excellent film reminiscent of it. Brotherhood of the Wolf was resurfaced as the most direct film match, with its uneven critical reception noted; no watch decision has been reported.
 
 ## Evidence and confidence rules
 
