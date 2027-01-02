@@ -4,7 +4,7 @@ description: "Where to start for AI agents, Claude Code skills and self-hosted i
 type: note
 tags: [ai, index]
 created: 2026-12-07
-updated: 2026-12-22
+updated: 2027-01-02
 ---
 
 # ai-mastery — AI agents and the infrastructure behind them
@@ -24,6 +24,7 @@ One job: hold the AI mastery project's goals, lessons and infrastructure milesto
 | Which TUI, web, Android or Windows interface to use for agents | [agent-interfaces.md](agent-interfaces.md) |
 | Running an agent isolated in a Kata Containers microVM | [kata-agent-sandbox.md](kata-agent-sandbox.md) |
 | Chosen model, provider and harness lineup | [model-lineup.md](model-lineup.md) |
+| Which model and effort level per role, costs, future local LLM | [model-load-balancing.md](model-load-balancing.md) |
 | Interactive terminal forms from the agent (ask tool, booldeck, JSON answers) | [ask-tool-forms.md](ask-tool-forms.md) |
 | How omp works: forms, todos, prewalk, collab, hooks, sessions, other gems | [oh-my-pi.md](oh-my-pi.md) |
 | General agent concepts: models, harnesses, tools, context, memory, permissions | [agent-concepts.md](agent-concepts.md) |

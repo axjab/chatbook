@@ -4,12 +4,14 @@ description: "Chosen models, providers, harnesses and costs for engineering, car
 type: note
 tags: [ai, models, harnesses, opencode, claude, privacy]
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2027-01-02
 ---
 
 # Daily AI model and harness lineup
 
 **Status (2026-12-22):** Decided. Costs are USD list prices unless noted; CAD totals depend on FX and tax. The decision lives in the tech-advisor record and is a snapshot, not live pricing.
+
+**Newer (2027-01-02):** for which model does which job, see [Balancing AI work across models](model-load-balancing.md). This page remains the reference for free tiers and privacy limits.
 
 ## Lineup
 
