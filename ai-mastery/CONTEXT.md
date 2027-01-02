@@ -22,6 +22,8 @@ One job: hold the AI mastery project's goals, lessons and infrastructure milesto
 | Writing or improving Claude Code skills | [claude-code-skills.md](claude-code-skills.md) |
 | Setting up role agents in OpenCode and Claude Code | [multiple-roles.md](multiple-roles.md) |
 | Which TUI, web, Android or Windows interface to use for agents | [agent-interfaces.md](agent-interfaces.md) |
+| Earlier interface research and the prompt for re-ranking (background only) | [agents-report.md](agents-report.md), [interface-review-prompt.md](interface-review-prompt.md) |
+| General-purpose self-hosted chat with mobile access | [general-purpose-chat-interface.md](general-purpose-chat-interface.md) |
 | Running an agent isolated in a Kata Containers microVM | [kata-agent-sandbox.md](kata-agent-sandbox.md) |
 | Chosen model, provider and harness lineup | [model-lineup.md](model-lineup.md) |
 | Which model and effort level per role, costs, future local LLM | [model-load-balancing.md](model-load-balancing.md) |

@@ -4,10 +4,12 @@ description: "Which TUI, web, Android and Windows interfaces can open an agent w
 type: note
 tags: [ai, agents, claude-code, tui, remote-access, android]
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # Agent interfaces ranked for four devices
+
+For the separate decision on a beginner-friendly general-purpose chat interface, see [General-purpose self-hosted chat interface](general-purpose-chat-interface.md). Its selection of LobeHub and rejection of Happy use different criteria from the coding-agent rankings here.
 
 **Status (2026-12-09):** Documented. Every claim below comes from official documentation, release pages or source code read on 2026-12-09. Nothing was installed or run, so no row is **Tested**. Rows marked **Uncertain** have no clear documentation behind them. For each close result, [Settle the close calls](#settle-the-close-calls) gives the shortest test that would decide it.
 

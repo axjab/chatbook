@@ -7,12 +7,14 @@ status: resolved
 hardware: [16 GiB laptop]
 symptoms: [SSH hangs before authentication, docker exec times out, VM restarts]
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2027-01-02
 ---
 
 # SSH and docker exec hang in a Kata VM on Debian
 
 **Environment** — Debian 13 running two Docker Compose services in separate Kata microVMs with QEMU and virtiofs.
+
+**Related:** [Kata microVM freezes and drops SSH](kata-microvm-freeze-debian13.md) is a later record of the same `/dev/shm` limit, handled by lowering VM memory.
 
 ## Symptom
 

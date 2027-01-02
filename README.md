@@ -16,6 +16,8 @@ What was learned, decided and done, sorted by subject. Each page says where thin
 - [Kata VM stalls on Debian](troubleshoot/kata-shared-memory-debian.md) — check shared memory and SSH addresses
 - [DisplayLink dock on Debian 13](troubleshoot/displaylink-debian13-niri.md): install the driver, and get the monitors back after a kernel update
 - [Share the full screen on niri / Wayland](troubleshoot/screen-sharing-niri-wayland.md): make browsers share the whole monitor
+- [DualSense stick drift](troubleshoot/dualsense-stick-drift.md): diagnose drift and plan controller repair
+- [Kata microVM freezes and drops SSH](troubleshoot/kata-microvm-freeze-debian13.md): size VM memory to fit the host's `/dev/shm`
 
 ## Set something up
 
@@ -48,8 +50,10 @@ What was learned, decided and done, sorted by subject. Each page says where thin
 - [Designing Claude Code skills](ai-mastery/claude-code-skills.md): lessons from building a tutor skill
 - [One project, three agent roles](ai-mastery/multiple-roles.md): OpenCode and Claude Code side by side
 - [Agent interfaces ranked](ai-mastery/agent-interfaces.md): TUI, web, Android and Windows options for Claude Code agents
+- [Earlier agent interface report](ai-mastery/agents-report.md): background research · [ranking prompt](ai-mastery/interface-review-prompt.md)
 - [Daily AI model and harness lineup](ai-mastery/model-lineup.md): chosen Claude, OpenCode Go, Vaaya, OpenRouter, Z.ai and local-model roles, costs and privacy limits
 - [Balancing AI work across models](ai-mastery/model-load-balancing.md): model and effort level per role, cost comparison, live sources and a local-LLM plan
+- [General-purpose chat interface](ai-mastery/general-purpose-chat-interface.md): LobeHub decision, Open WebUI fallback and checks before deployment
 - [Agent in a Kata microVM](ai-mastery/kata-agent-sandbox.md): install Kata for Docker, prove VM isolation, run Claude Code inside
 - [CLI and TUI design skill](ai-mastery/cli-tui-design.bookmark.md): Bubble Tea designer skill, install command and local status
 - [SFTPGo with Pocket ID](ai-mastery/sftpgo-pocketid-virtual-folders.md): sign-in and virtual folders

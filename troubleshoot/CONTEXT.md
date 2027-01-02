@@ -4,7 +4,7 @@ description: "How to look up, apply and add fixes for hardware and software prob
 type: note
 tags: [troubleshoot, hardware, index]
 created: 2026-12-07
-updated: 2026-12-17
+updated: 2027-01-02
 ---
 
 # troubleshoot — fixes for hardware and software problems
@@ -20,6 +20,8 @@ Each record's status lives in its own frontmatter.
 | [kata-shared-memory-debian.md](kata-shared-memory-debian.md) | Kata VM stalls, SSH hangs, docker exec times out or the guest IP changes |
 | [displaylink-debian13-niri.md](displaylink-debian13-niri.md) | DisplayLink USB-C dock driver, EVDI module errors, monitors lost after a kernel update |
 | [screen-sharing-niri-wayland.md](screen-sharing-niri-wayland.md) | browsers cannot share the full screen on niri/Wayland |
+| [dualsense-stick-drift.md](dualsense-stick-drift.md) | diagnose and plan repair for a drifting DualSense analog stick |
+| [kata-microvm-freeze-debian13.md](kata-microvm-freeze-debian13.md) | SSH to a Kata microVM keeps dropping because the VM freezes when `/dev/shm` is overcommitted |
 
 ## Look up a fix
 
