@@ -4,7 +4,7 @@ description: "Index of the public conversational knowledge base"
 type: note
 tags: [chatbook, index]
 created: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
 # Chatbook
@@ -13,6 +13,7 @@ What was learned, decided and done, sorted by subject. Each page says where thin
 
 ## Fix a problem
 
+- [Kata VM stalls on Debian](troubleshoot/kata-shared-memory-debian.md) — check shared memory and SSH addresses
 - [DisplayLink dock on Debian 13](troubleshoot/displaylink-debian13-niri.md): install the driver, and get the monitors back after a kernel update
 - [Share the full screen on niri / Wayland](troubleshoot/screen-sharing-niri-wayland.md): make browsers share the whole monitor
 
@@ -49,11 +50,16 @@ What was learned, decided and done, sorted by subject. Each page says where thin
 - [Agent interfaces ranked](ai-mastery/agent-interfaces.md): TUI, web, Android and Windows options for Claude Code agents
 - [Daily AI model and harness lineup](ai-mastery/model-lineup.md): chosen Claude, OpenCode Go, Vaaya, OpenRouter, Z.ai and local-model roles, costs and privacy limits
 - [Agent in a Kata microVM](ai-mastery/kata-agent-sandbox.md): install Kata for Docker, prove VM isolation, run Claude Code inside
+- [CLI and TUI design skill](ai-mastery/cli-tui-design.bookmark.md): Bubble Tea designer skill, install command and local status
 - [SFTPGo with Pocket ID](ai-mastery/sftpgo-pocketid-virtual-folders.md): sign-in and virtual folders
 - [SFTPGo getting started](ai-mastery/sftpgo-getting-started.md): reference copy of the official guide
 - [Interactive terminal forms with the ask tool](ai-mastery/ask-tool-forms.md): HTML forms and booldeck in chat, answers as JSON
 - [oh-my-pi (omp) harness notes](ai-mastery/oh-my-pi.md): forms, todos, prewalk, collab, sessions, hooks and other gems
 - [General agent concepts](ai-mastery/agent-concepts.md): models, harnesses, tools, context, memory, permissions and verification
+
+## Entertainment
+
+- [Movie history and preferences](entertainment/movie-history.md): film tastes, confirmed viewing reactions, saved watchlist and previous recommendations
 
 ## Other projects
 

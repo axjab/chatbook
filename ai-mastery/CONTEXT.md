@@ -27,6 +27,7 @@ One job: hold the AI mastery project's goals, lessons and infrastructure milesto
 | Interactive terminal forms from the agent (ask tool, booldeck, JSON answers) | [ask-tool-forms.md](ask-tool-forms.md) |
 | How omp works: forms, todos, prewalk, collab, hooks, sessions, other gems | [oh-my-pi.md](oh-my-pi.md) |
 | General agent concepts: models, harnesses, tools, context, memory, permissions | [agent-concepts.md](agent-concepts.md) |
+| Designing CLI or TUI interfaces | [cli-tui-design.bookmark.md](cli-tui-design.bookmark.md) |
 
 Pocket ID itself (passkeys, OIDC) is documented in [security/yubikey/web-sso.md](../security/yubikey/web-sso.md).
 
